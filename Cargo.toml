@@ -1,0 +1,38 @@
+[package]
+name = "syntax_bootstrapper"
+version = "1.4.1"
+edition = "2021"
+
+[dependencies]
+term_size = "0.3.2"
+colored = "2.0.4"
+chrono = "0.4.26"
+dirs = "5.0.1"
+indicatif = "0.17.6"
+reqwest = { version = "0.12.7", features = ["stream", "rustls-tls-webpki-roots"], default-features = false }
+rustls = { version = "0.23.12", default-features = false, features = ["std"] }
+rustls-webpki = { version = "0.102.7", default-features = false, features = ["std"] }
+webpki-roots = "0.26.3"
+futures = "0.3.28"
+tokio = { version = "1.32.0", features = ["rt", "net", "time", "macros"] }
+futures-util = "0.3.28"
+md5 = "0.7.0"
+zip = { version = "0.6.6", default-features = false, features = ["deflate"] }
+sha1 = "0.10.6"
+urlencoding = "2.1.3"
+hyper-rustls = { version = "0.27.2", default-features = false, features = ["http1", "http2", "tls12", "webpki-roots"] }
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.51.0"
+windows-sys = { version = "0.48.0", features = ["Win32_System_Diagnostics_Debug"] }
+
+[build-dependencies]
+chrono = "0.4.26"
+winres = "0.1.12"
+thunk-rs = "0.3.5"
+
+[profile.release]
+strip = true
+lto = true
+opt-level = "z"
+codegen-units = 1

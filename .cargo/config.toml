@@ -1,0 +1,8 @@
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = ["-C", "target-feature=+crt-static"]
+[target.i686-pc-windows-msvc]
+rustflags = [
+    "-C", "link-arg=/LIBPATH:E:\\winsdk\\Lib\\win8\\um\\x86",
+    "-C", "link-arg=kernel32.lib",
+    "-C", "link-arg=user32.lib"
+]
